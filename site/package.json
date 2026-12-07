@@ -40,7 +40,7 @@
     ]
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1"
+    "@playwright/test": "^1.65.2"
   },
   "overrides": {
     "serialize-javascript": "^7.0.5",
