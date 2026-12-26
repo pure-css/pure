@@ -186,9 +186,7 @@ since IE8 won't execute CSS that contains a CSS3 selector.
 .pure-form select[size]:not([size="1"]) {
     height: auto;
 }
-.pure-form select[size]:not([multiple]):not([size="1"]) {
-    min-height: 0;
-}
+
 .pure-form label {
     margin: 0.5em 0 0.2em;
 }
