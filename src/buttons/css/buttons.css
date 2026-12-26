@@ -16,9 +16,25 @@
 .pure-button:focus {
     background-image: linear-gradient(transparent, rgba(0,0,0, 0.05) 40%, rgba(0,0,0, 0.10));
 }
+
+/* Keep a visible keyboard focus indicator when decorative backgrounds are removed. */
 .pure-button:focus {
-    outline: 0;
+    outline: 2px solid #005FCC;
+    outline-offset: 2px;
 }
+
+.pure-button:focus:not(:focus-visible) {
+    outline: none;
+}
+
+@media (forced-colors: active) {
+    .pure-button:focus,
+    .pure-button:focus:not(:focus-visible) {
+        outline: 2px solid ButtonText;
+        outline-offset: 2px;
+    }
+}
+
 .pure-button-active,
 .pure-button:active {
     box-shadow: 0 0 0 1px rgba(0,0,0, 0.15) inset, 0 0 6px rgba(0,0,0, 0.20) inset;
@@ -36,6 +52,16 @@
     cursor: not-allowed;
     box-shadow: none;
     pointer-events: none;
+}
+
+.pure-button[disabled],
+.pure-button-disabled {
+    cursor: not-allowed;
+}
+
+.pure-button[disabled]:focus,
+.pure-button-disabled:focus {
+    outline: none;
 }
 
 .pure-button-hidden {
