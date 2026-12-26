@@ -182,7 +182,8 @@ since IE8 won't execute CSS that contains a CSS3 selector.
     border: 1px solid #ccc;
     background-color: white;
 }
-.pure-form select[multiple] {
+.pure-form select[multiple],
+.pure-form select[size]:not([size="1"]) {
     height: auto;
 }
 .pure-form label {
