@@ -27,12 +27,12 @@ function Buttons() {
                 <SectionHeader heading="Disabled Buttons" />
 
                 <p>
-                    To mark a button as disabled, add the <code>pure-button-disabled</code> classname alongside <code>pure-button</code>.
-                    Alternatively, add the "disabled" attribute directly to your button.
+                    To disable a <code>&lt;button&gt;</code> element, use its native <code>disabled</code> attribute.
+                    The <code>pure-button-disabled</code> classname only provides disabled styling and does not prevent keyboard activation or other interaction.
                 </p>
 
                 <Example>
-                    <button className="pure-button pure-button-disabled">A Disabled Button</button>
+                    <button className="pure-button pure-button-disabled" disabled>A Disabled Button</button>
                     <button className="pure-button" disabled>A Disabled Button</button>
                 </Example>
 
