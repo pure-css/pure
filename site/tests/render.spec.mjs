@@ -33,6 +33,21 @@ test('build contains the documentation pages', () => {
     expect(PAGES).toEqual(expect.arrayContaining(EXPECTED_PAGES));
 });
 
+test('llms.txt is filled in and its docs links work', async ({ request, baseURL }) => {
+    const response = await request.get('/llms.txt');
+    expect(response.status()).toBe(200);
+
+    const text = await response.text();
+    expect(text).toMatch(/purecss@\d+\.\d+\.\d+\S*\/build\/pure-min\.css" integrity="sha384-/);
+    expect(text).not.toContain('{{');
+
+    const links = [...text.matchAll(/\]\(https:\/\/pure-css\.github\.io(\/[^)]*)\)/g)];
+    expect(links.length).toBeGreaterThan(0);
+    for (const [, path] of links) {
+        expect((await request.get(new URL(path, baseURL).href)).status(), path).toBe(200);
+    }
+});
+
 for (const path of PAGES) {
     test(`renders ${path}`, async ({ page, baseURL }) => {
         const origin = new URL(baseURL).origin;

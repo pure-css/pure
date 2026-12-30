@@ -1,6 +1,24 @@
+const fs = require('fs');
+const path = require('path');
+
 // Use the installed purecss package (not ../package.json) so every CDN link
 // points at a published version that matches the snippet's SRI hash.
 const { moduleSizes, PURE_DOWNLOAD_SNIPPET, version } = require('./lib/pure');
+
+// Adds llms.txt, a reference for AI tools, to the build with the current
+// version and SRI hash filled in. (Not served by `npm run start`.)
+function llmsTxtPlugin() {
+    return {
+        name: 'llms-txt',
+        postBuild({ outDir }) {
+            const text = fs.readFileSync(path.join(__dirname, 'llms.txt'), 'utf8')
+                .replaceAll('{{PURE_DOWNLOAD_SNIPPET}}', PURE_DOWNLOAD_SNIPPET)
+                .replaceAll('{{PURE_VERSION}}', version);
+
+            fs.writeFileSync(path.join(outDir, 'llms.txt'), text);
+        },
+    };
+}
 
 module.exports = {
     title: 'Pure',
@@ -10,6 +28,7 @@ module.exports = {
     favicon: 'img/favicon.ico',
     organizationName: 'pure-css',
     plugins: [
+        llmsTxtPlugin,
         [
             '@docusaurus/plugin-content-pages',
             {

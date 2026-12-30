@@ -1,0 +1,185 @@
+# Pure
+
+> Pure (npm package `purecss`) is a small set of responsive CSS modules built on Normalize.css: base, grids, buttons, forms, menus and tables. It is CSS only, with no JavaScript. You use it by adding `pure-*` classes to plain HTML.
+
+Things to know when writing markup with Pure:
+
+- Combine a module's main class with its modifiers, e.g. `class="pure-button pure-button-primary"`.
+- Pure is minimal by design. For colors, sizes and spacing, add your own class next to Pure's and style that, e.g. `class="button-success pure-button"`.
+- Use only the `pure-*` classes listed here. Pure has no utility classes for spacing, color or typography.
+
+### Install
+
+From the jsDelivr CDN, in `<head>`, before your own stylesheets:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{PURE_DOWNLOAD_SNIPPET}}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@{{PURE_VERSION}}/build/grids-responsive-min.css">
+```
+
+`grids-responsive.css` is a separate file. `pure.css` does not include it, so load both to use responsive grid classes such as `pure-u-md-1-2`.
+
+With npm, run `npm install purecss`, then load `purecss/build/pure-min.css` and, for responsive grids, `purecss/build/grids-responsive-min.css`.
+
+Each module is also available on its own in `build/`: `base-min.css`, `grids-min.css`, `buttons-min.css`, `forms-min.css`, `menus-min.css` and `tables-min.css`. Load `base-min.css` first.
+
+### Base
+
+Normalize.css plus a few extras.
+
+- `pure-img`: makes an image scale down to fit its container.
+- The `hidden` HTML attribute hides an element.
+
+```html
+<img class="pure-img" src="photo.jpg" alt="A mountain lake">
+```
+
+### Grids
+
+- `pure-g`: the row. Every direct child must be a unit, and content goes inside units.
+- `pure-u-*`: a unit whose width is a fraction, e.g. `pure-u-1-2` is 50%. Fractions are 5ths (`pure-u-1-5` to `pure-u-4-5`) and 24ths (`pure-u-1-24` to `pure-u-23-24`), plus their reduced forms such as `pure-u-1-2`, `pure-u-1-3`, `pure-u-3-4`, `pure-u-5-12`. `pure-u-1` is 100%. Other denominators, such as 7ths or 10ths, don't exist.
+- `pure-u`: a unit without a set width.
+
+Responsive units need `grids-responsive.css`. They are mobile-first: each applies from its minimum width up.
+
+| Class | Media query | Applies from |
+| --- | --- | --- |
+| `pure-u-*` | none | always |
+| `pure-u-sm-*` | `screen and (min-width: 35.5em)` | 568px |
+| `pure-u-md-*` | `screen and (min-width: 48em)` | 768px |
+| `pure-u-lg-*` | `screen and (min-width: 64em)` | 1024px |
+| `pure-u-xl-*` | `screen and (min-width: 80em)` | 1280px |
+| `pure-u-xxl-*` | `screen and (min-width: 120em)` | 1920px |
+| `pure-u-xxxl-*` | `screen and (min-width: 160em)` | 2560px |
+| `pure-u-x4k-*` | `screen and (min-width: 240em)` | 3840px |
+
+Full width on small screens, halves from 768px, quarters from 1024px:
+
+```html
+<div class="pure-g">
+    <div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4"><p>One</p></div>
+    <div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4"><p>Two</p></div>
+    <div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4"><p>Three</p></div>
+    <div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4"><p>Four</p></div>
+</div>
+```
+
+Units have no gutters. To add padding or borders, put them on an element inside the unit, or set `box-sizing: border-box` on the unit.
+
+### Buttons
+
+- `pure-button`: on an `<a>` or `<button>`.
+- `pure-button-primary`: the main action.
+- `pure-button-active`: looks pressed.
+- `pure-button-disabled`: looks disabled. On a `<button>`, use the `disabled` attribute instead.
+- `pure-button-group`: wraps buttons to join them in a row.
+
+```html
+<button type="submit" class="pure-button pure-button-primary">Save</button>
+<a class="pure-button" href="/cancel">Cancel</a>
+
+<div class="pure-button-group" role="group" aria-label="View">
+    <button type="button" class="pure-button pure-button-active">List</button>
+    <button type="button" class="pure-button">Grid</button>
+</div>
+```
+
+### Forms
+
+- `pure-form`: on the `<form>`. Inline by default.
+- `pure-form-stacked`: with `pure-form`, puts labels above inputs.
+- `pure-form-aligned`: with `pure-form`, puts labels beside inputs, and stacks them on small screens. Wrap each label and input in `pure-control-group`, and wrap checkboxes and the submit button in `pure-controls`.
+- `pure-group`: on a `<fieldset>`, joins its inputs together.
+- `pure-input-1`, `pure-input-3-4`, `pure-input-2-3`, `pure-input-1-2`, `pure-input-1-3`, `pure-input-1-4`: input widths. These are the only sizes.
+- `pure-input-rounded`: rounded corners.
+- `pure-checkbox`, `pure-radio`: on the `<label>` around a checkbox or radio.
+- `pure-form-message`, `pure-form-message-inline`: help text below or beside an input.
+
+Use the `required`, `disabled` and `readonly` attributes for input states.
+
+```html
+<form class="pure-form pure-form-aligned">
+    <fieldset>
+        <div class="pure-control-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" required>
+            <span class="pure-form-message-inline">Required.</span>
+        </div>
+        <div class="pure-controls">
+            <label for="terms" class="pure-checkbox">
+                <input id="terms" type="checkbox"> I agree to the terms
+            </label>
+            <button type="submit" class="pure-button pure-button-primary">Sign up</button>
+        </div>
+    </fieldset>
+</form>
+```
+
+### Menus
+
+- `pure-menu`: the wrapper. Vertical by default.
+- `pure-menu-horizontal`: with `pure-menu`, makes it horizontal.
+- `pure-menu-scrollable`: with `pure-menu`, makes it scroll. Doesn't support submenus.
+- `pure-menu-fixed`: with `pure-menu`, fixes it to the top left of the viewport.
+- `pure-menu-heading`: a title or brand.
+- `pure-menu-list`, `pure-menu-item`, `pure-menu-link`: the `<ul>`, each `<li>` and each `<a>`.
+- `pure-menu-separator`: on an empty `<li>`, a dividing line.
+- `pure-menu-selected`, `pure-menu-disabled`: on the `<li>`.
+- `pure-menu-has-children`: on an `<li>` with a submenu. The submenu is a nested `<ul class="pure-menu-children">`.
+- `pure-menu-allow-hover`: with `pure-menu-has-children`, opens the submenu on hover.
+- `pure-menu-active`: on the `<li>`, shows its submenu. Toggle it with JavaScript for keyboard and touch support. The docs have an [example script](https://pure-css.github.io/js/menus.js).
+
+```html
+<nav class="pure-menu pure-menu-horizontal">
+    <a href="/" class="pure-menu-heading pure-menu-link">Brand</a>
+    <ul class="pure-menu-list">
+        <li class="pure-menu-item pure-menu-selected"><a href="/" class="pure-menu-link">Home</a></li>
+        <li class="pure-menu-item pure-menu-has-children pure-menu-allow-hover">
+            <a href="/products" class="pure-menu-link">Products</a>
+            <ul class="pure-menu-children">
+                <li class="pure-menu-item"><a href="/products/new" class="pure-menu-link">New</a></li>
+                <li class="pure-menu-item"><a href="/products/sale" class="pure-menu-link">Sale</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+```
+
+### Tables
+
+- `pure-table`: on the `<table>`. Put header cells in a `<thead>`.
+- `pure-table-bordered`: with `pure-table`, borders on all cells.
+- `pure-table-horizontal`: with `pure-table`, horizontal lines only.
+- `pure-table-striped`: with `pure-table`, stripes alternate rows.
+- `pure-table-odd`: on a `<tr>`, stripes that row by hand.
+
+```html
+<table class="pure-table pure-table-bordered pure-table-striped">
+    <thead>
+        <tr><th>Make</th><th>Year</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Honda</td><td>2009</td></tr>
+        <tr><td>Toyota</td><td>2012</td></tr>
+    </tbody>
+</table>
+```
+
+## Docs
+
+- [Get Started](https://pure-css.github.io/start/): adding Pure to a page, and the grid breakpoints
+- [Base](https://pure-css.github.io/base/): Normalize.css, hiding elements, responsive images
+- [Grids](https://pure-css.github.io/grids/): all unit sizes, responsive grids, padding and borders
+- [Buttons](https://pure-css.github.io/buttons/): button states, groups, custom colors and sizes
+- [Forms](https://pure-css.github.io/forms/): stacked, aligned, multi-column and grouped forms
+- [Menus](https://pure-css.github.io/menus/): vertical, horizontal, dropdown and scrollable menus
+- [Tables](https://pure-css.github.io/tables/): bordered, horizontal and striped tables
+
+## More
+
+- [Layouts](https://pure-css.github.io/layouts/): full-page examples built with Pure
+- [Customize](https://pure-css.github.io/customize/): individual modules, the non-responsive build, other CDNs
+- [Tools](https://pure-css.github.io/tools/): npm, Composer, and generating custom grids with `generateGrids()`
+- [Extend](https://pure-css.github.io/extend/): naming conventions and building on top of Pure
+- [GitHub repository](https://github.com/pure-css/pure): source code, issues and change history
