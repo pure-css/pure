@@ -36,3 +36,7 @@ The site gets Pure's CSS from two places:
 - The [layout examples](https://purecss.io/layouts/), CDN links, SRI hash and file sizes use the published `purecss` package in `node_modules`, so they match a released version.
 
 The layout examples load Pure as static files, which have to exist in the `static/` directory before the site is built. `npm run pure` copies the package's `build/` files to `static/css/pure/`, which is ignored by Git. `npm run start` does this for you.
+
+### llms.txt
+
+[`llms.txt`](llms.txt) is a short reference to Pure for AI tools, served at `/llms.txt`. The site build fills in the published version and SRI hash. The root `npm test` checks its class names and breakpoints against the built CSS, so update it when you add or change a class.

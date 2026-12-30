@@ -60,7 +60,8 @@ The site gets Pure's CSS from two places:
   published `purecss` package in `site/node_modules`. They don't show unreleased
   changes.
 
-When adding or changing a class, update its page in `site/src/pages/` too.
+When adding or changing a class, update its page in `site/src/pages/` and the
+reference in `site/llms.txt` too.
 
 To check the site, after building Pure:
 
