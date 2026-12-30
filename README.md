@@ -88,7 +88,7 @@ conventions of the files in the `build/` directory follow these rules:
 
 Pure is tested and works in:
 
-- Latest Stable: Firefox, Chrome, Safari
+- Latest Stable: Edge, Firefox, Chrome, Safari
 
 ## Docs and Website
 
