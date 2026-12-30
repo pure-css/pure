@@ -7,12 +7,14 @@
   },
   "scripts": {
     "build": "npm run lint:css && node scripts/build.mjs",
-    "lint": "eslint . --fix",
+    "lint": "eslint .",
     "lint:css": "node scripts/lint-css.mjs",
+    "lint:fix": "eslint . --fix",
     "prepare": "npm run release",
     "release": "npm run build && node scripts/release.mjs",
     "start": "cd site && npm install && npm run start",
-    "test": "npm run lint:css && tap test/*.mjs --disable-coverage",
+    "test": "npm run build && tap test/*.mjs --disable-coverage",
+    "test:snapshot": "npm test -- --snapshot",
     "watch": "node --watch-path=src --watch-path=lib scripts/watch.mjs"
   },
   "files": [
@@ -28,7 +30,6 @@
     "csslint": "^1.0.5",
     "eslint": "^10.11.0",
     "globals": "^17.12.0",
-    "husky": "^9.0.11",
     "normalize.css": "^8.0.1",
     "postcss": "^8.5.28",
     "tap": "^21.8.0"
@@ -67,11 +68,6 @@
   ],
   "license": "BSD-3-Clause",
   "browserslist": "> 1%",
-  "husky": {
-    "hooks": {
-      "pre-commit": "npm test"
-    }
-  },
   "overrides": {
     "lodash": "^4.18.1"
   }

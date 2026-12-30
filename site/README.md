@@ -1,6 +1,6 @@
 # Pure Documentation
 
-This website is built using [Docusaurus 2](https://v2.docusaurus.io/), a modern static website generator.
+This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
 
 ### Installation
 
@@ -19,21 +19,20 @@ This command starts a local development server and open up a browser window. Mos
 ### Build
 
 ```
-$ npm run build
+$ npm run pure && npm run build
 ```
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+These commands copy in the CSS for the layout examples (see [Including Pure](#including-pure)), then generate static content into the `build` directory, which can be served using any static contents hosting service.
 
 ### Deployment
 
-```
-$ GIT_USER=<Your GitHub username> USE_SSH=true npm run deploy
-```
-
-The site is hosted on [Vercel](https://vercel.com/) and will automatically deploy when commits are merged to `main`.
+The site is hosted on [GitHub Pages](https://pure-css.github.io). The [Deploy workflow](../.github/workflows/deploy.yml) deploys it automatically when commits are merged to `main`.
 
 ### Including Pure
 
-We want to use the locally built version of Pure so that the [layout examples](https://purecss.io/layouts/) are always using the `main` version, previously they had used a hardcoded CDN link.
+The site gets Pure's CSS from two places:
 
-To get Docusaurus to register the css as `static`, they have to exist in the `static/` directory before the site is built. Therefore, we copy the Pure `build/` in manually and `.gitignore` them. Once Docusaurus builds, they resolve as proper CSS files.
+- The docs pages import it from the repo's root `build/` directory, so they show the local version of Pure. Run `npm install` and `npm run build` in the repo root before starting or building the site.
+- The [layout examples](https://purecss.io/layouts/), CDN links, SRI hash and file sizes use the published `purecss` package in `node_modules`, so they match a released version.
+
+The layout examples load Pure as static files, which have to exist in the `static/` directory before the site is built. `npm run pure` copies the package's `build/` files to `static/css/pure/`, which is ignored by Git. `npm run start` does this for you.

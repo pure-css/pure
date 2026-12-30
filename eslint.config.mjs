@@ -17,6 +17,7 @@ export default [
             'site/build',
             'site/node_modules',
             'site/static/css/pure',
+            'tap-snapshots/',
         ],
     },
     {

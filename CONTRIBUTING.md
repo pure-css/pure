@@ -40,12 +40,24 @@ $ npm run build
 ```
 
 Pure uses [CSSLint][] for basic testing to make sure we're shipping valid CSS
-which complies with standard best practices. To run Pure's tests, run
-`npm test`:
+which complies with standard best practices. To lint and build Pure and run its
+tests, run `npm test`:
 
 ```shell
 $ npm test
 ```
+
+The tests compare the built CSS with the snapshots in `tap-snapshots/`, so
+changing the CSS makes them fail until the snapshots are updated. Once you've
+checked that the differences are what you intended, update the snapshots and
+commit them with your change:
+
+```shell
+$ npm run test:snapshot
+```
+
+To check the JavaScript with ESLint, run `npm run lint`. `npm run lint:fix` also
+fixes what it can.
 
 **Note:** To save your fingers from The Developer Konami Code: ⌘⇥ ↑ ⏎ run the
 `npm run watch` script which will continuously test and build Pure anytime a
@@ -55,9 +67,10 @@ CSS file changes:
 $ npm run watch
 ```
 
-The documentation site in `site/` bundles the built CSS. CI also checks that
-every docs page renders in a browser (desktop and mobile). To run that check
-locally after `npm run build`:
+The documentation site in `site/` bundles the built CSS, except for the layout
+examples, which use the published `purecss` package. CI also checks that every
+docs page renders in a browser (desktop and mobile). To run that check locally
+after `npm run build`:
 
 ```shell
 $ cd site
@@ -72,8 +85,6 @@ $ npm test
 Pure is tested and works in:
 
 - Latest Stable: Edge, Firefox, Chrome, Safari
-- iOS 6+
-- Android 4.x
 
 Before sending pull requests, please ensure that you open the test HTML files
 in these environments. If you don't have access to all these environments, list
