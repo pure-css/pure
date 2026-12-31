@@ -28,6 +28,16 @@ t.equal(
     'grids: options as the only argument',
 );
 
+// gapProperty: with the gap set to 0, widths should match the default output
+const gapCSS = generateGrids([5, 24], { gapProperty: '--gap', indent: '    ' });
+
+t.match(gapCSS, 'width: calc(50% - 0.5 * var(--gap, 0px));', 'grids: units leave room for the gap');
+t.equal(
+    gapCSS.replace(/calc\((\S+) - \S+ \* var\(--gap, 0px\)\)/g, '$1'),
+    fixture('grids-units.css'),
+    'grids: gapProperty only changes widths',
+);
+
 // selectors
 t.equal(
     prefixSelectors(fixture('base-input.css'), '.pure'),

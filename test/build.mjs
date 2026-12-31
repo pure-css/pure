@@ -23,4 +23,9 @@ t.matchSnapshot(
 t.matchSnapshot(read('pure.css'), 'pure.css');
 t.matchSnapshot(read('grids-responsive.css'), 'grids-responsive.css');
 
+// Preview files, which nothing else should include.
+t.matchSnapshot(read('grids-next.css'), 'grids-next.css');
+t.matchSnapshot(read('grids-next-responsive.css'), 'grids-next-responsive.css');
+t.notMatch(read('pure.css'), /--pure-grid-/, 'pure.css should not include the grids preview');
+
 t.notMatch(read('pure-nr.css'), /@media/, 'pure-nr.css should not be responsive');

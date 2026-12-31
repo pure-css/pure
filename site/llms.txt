@@ -67,6 +67,21 @@ Full width on small screens, halves from 768px, quarters from 1024px:
 
 Units have no gutters. To add padding or borders, put them on an element inside the unit, or set `box-sizing: border-box` on the unit.
 
+#### Preview: gutters and auto-fitting grids
+
+Opt-in, may change, and only in newer releases: check that `build/grids-next.css` exists in the installed `purecss`. Load `grids-next-min.css` after `pure-min.css`, and `grids-next-responsive-min.css` instead of `grids-responsive-min.css`. Without these files, the following has no effect.
+
+- `--pure-grid-gap`: set on a grid to add gutters. Needs a unit, e.g. `1rem` or `0px`. Nested grids inherit it.
+- `pure-g-auto`: a grid that fits as many equal columns as it can. Its children don't need unit classes. `--pure-grid-min` sets the smallest column width (default `16rem`).
+
+```html
+<div class="pure-g-auto" style="--pure-grid-min: 12rem; --pure-grid-gap: 1rem">
+  <div>One</div>
+  <div>Two</div>
+  <div>Three</div>
+</div>
+```
+
 ### Buttons
 
 - `pure-button`: on an `<a>` or `<button>`.
