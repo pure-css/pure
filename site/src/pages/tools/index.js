@@ -72,7 +72,7 @@ function Tools() {
                 </CodeBlock>
 
                 <p>
-                To use your own unit sizes, pass them first. For example, <code>generateGrids([12], options)</code> creates a 12-column grid, including rules outside of any media query. Other options are <code>selectorPrefix</code> (default <code>.pure-u-</code>), <code>decimals</code> (default <code>4</code>), <code>includeReducedFractions</code>, <code>includeWholeNumbers</code> and <code>indent</code>.
+                To use your own unit sizes, pass them first. For example, <code>generateGrids([12], options)</code> creates a 12-column grid, including rules outside of any media query. Other options are <code>selectorPrefix</code> (default <code>.pure-u-</code>), <code>decimals</code> (default <code>4</code>), <code>includeReducedFractions</code>, <code>includeWholeNumbers</code>, <code>indent</code> and <code>gapProperty</code>, which names a custom property that holds the grid&#x27;s <code>gap</code> so that unit widths leave room for it.
                 </p>
 
                 <aside>

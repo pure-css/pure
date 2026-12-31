@@ -1,5 +1,12 @@
 # Pure Change History
 
+## 3.3.0-rc.1 (2026-12-31)
+
+- Added an opt-in preview of new Grids features (#1537). To try it, load `grids-next.css` after `pure.css`, and `grids-next-responsive.css` in place of `grids-responsive.css`. Existing class names work the same.
+  - Gutters: set `--pure-grid-gap` on a `pure-g`, e.g. `--pure-grid-gap: 1rem`.
+  - `pure-g-auto`: a grid that fits as many equal columns as it can, with no breakpoints. Set the smallest column width with `--pure-grid-min` (default `16rem`).
+- Added a `gapProperty` option to `generateGrids()`, for custom grids with gutters.
+
 ## 3.2.0 (2026-12-31)
 
 - Buttons now show an outline when focused with the keyboard. To change it, style `.pure-button:focus-visible`.

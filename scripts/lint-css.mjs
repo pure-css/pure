@@ -30,6 +30,13 @@ function getRuleset() {
     return ruleset;
 }
 
+// CSSLint still reports parse errors inside its own ignore comments, so blank
+// out what they wrap. Line breaks are kept so that line numbers stay correct.
+const stripIgnored = (css) => css.replace(
+    /\/\*\s*csslint ignore:start\s*\*\/[^]*?\/\*\s*csslint ignore:end\s*\*\//g,
+    (match) => match.replace(/[^\n]/g, ''),
+);
+
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /** Lints all source CSS. Returns `true` when there are no errors. */
@@ -48,7 +55,7 @@ export function lintCss() {
                 continue;
             }
 
-            const { messages } = CSSLint.verify(css, ruleset);
+            const { messages } = CSSLint.verify(stripIgnored(css), ruleset);
 
             if (messages.length) {
                 console.log(`Linting ${file}...`);

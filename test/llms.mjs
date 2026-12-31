@@ -10,13 +10,14 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 const llms = read('site/llms.txt');
 const responsive = read('build/grids-responsive.css');
 const classNames = (css) => css.match(/(?<=\.)pure-[\w-]+/g);
-const built = [...new Set(classNames(read('build/pure.css') + responsive))];
+const next = read('build/grids-next.css');
+const built = [...new Set(classNames(read('build/pure.css') + responsive + next))];
 
-// Class names in the text, without URLs and file names. `pure-u-md-*` stands
+// Class names in the text, without URLs, file names and custom properties. `pure-u-md-*` stands
 // for every class that starts with `pure-u-md-`.
 const listed = new Set(
     llms.replace(/https?:\S+/g, '')
-        .match(/\bpure-[\w-]+(\.css|\*)?/g)
+        .match(/(?<!--)\bpure-[\w-]+(\.css|\*)?/g)
         .filter((name) => !name.endsWith('.css')),
 );
 

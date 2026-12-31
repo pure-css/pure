@@ -35,6 +35,10 @@ const CONCAT = [
         'build/grids-core.css',
         'build/grids-units.css',
     ]],
+    ['build/grids-next.css', [
+        'build/grids-next-core.css',
+        'build/grids-next-units.css',
+    ]],
     ['build/menus.css', [
         'build/menus-core.css',
         'build/menus-horizontal.css',
@@ -63,6 +67,16 @@ const CONCAT = [
     ]],
 ];
 
+const MEDIA_QUERIES = {
+    sm: 'screen and (min-width: 35.5em)',   // 568px
+    md: 'screen and (min-width: 48em)',     // 768px
+    lg: 'screen and (min-width: 64em)',     // 1024px
+    xl: 'screen and (min-width: 80em)',     // 1280px
+    xxl: 'screen and (min-width: 120em)',   // 1920px
+    xxxl: 'screen and (min-width: 160em)',  // 2560px
+    x4k: 'screen and (min-width: 240em)',   // 3840px
+};
+
 const GRIDS = [
     {
         dest: 'build/grids-units.css',
@@ -72,15 +86,21 @@ const GRIDS = [
     {
         dest: 'build/grids-responsive.css',
         options: {
-            mediaQueries: {
-                sm: 'screen and (min-width: 35.5em)',   // 568px
-                md: 'screen and (min-width: 48em)',     // 768px
-                lg: 'screen and (min-width: 64em)',     // 1024px
-                xl: 'screen and (min-width: 80em)',     // 1280px
-                xxl: 'screen and (min-width: 120em)',   // 1920px
-                xxxl: 'screen and (min-width: 160em)',  // 2560px
-                x4k: 'screen and (min-width: 240em)',   // 3840px
-            },
+            mediaQueries: MEDIA_QUERIES,
+        },
+    },
+
+    // Preview of gutters and auto-fitting grids
+    {
+        dest: 'build/grids-next-units.css',
+        units: [5, 24],
+        options: { gapProperty: '--pure-grid-gap' },
+    },
+    {
+        dest: 'build/grids-next-responsive.css',
+        options: {
+            gapProperty: '--pure-grid-gap',
+            mediaQueries: MEDIA_QUERIES,
         },
     },
 ];

@@ -1,0 +1,34 @@
+/*csslint known-properties:false*/
+
+/*
+Preview of gutters and auto-fitting grids. Not part of pure.css.
+
+--pure-grid-gap: space between units, a length with a unit. Default: 0px.
+--pure-grid-min: smallest item width in .pure-g-auto. Default: 16rem.
+*/
+
+.pure-g {
+    display: flex;
+    flex-flow: row wrap;
+    gap: var(--pure-grid-gap, 0px);
+
+    /* Prevents distributing space between rows */
+    align-content: flex-start;
+}
+
+.pure-u {
+    display: inline-block;
+    vertical-align: top;
+}
+
+.pure-g-auto {
+    display: grid;
+
+    /* min() keeps items from overflowing containers narrower than the minimum.
+       CSSLint can't parse fr units inside minmax(). */
+    /* csslint ignore:start */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pure-grid-min, 16rem)), 1fr));
+    /* csslint ignore:end */
+    gap: var(--pure-grid-gap, 0px);
+    align-content: start;
+}

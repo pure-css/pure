@@ -38,9 +38,13 @@ jobs:
           npm ci
           # Link to the root package.json version once it's on npm, so a
           # release updates the site without bumping site/package.json.
-          # Otherwise (a -pre version, or not yet published) keep the pinned
-          # version, which is always a published one.
+          # For a prerelease (-rc.1, -pre), link to the latest stable release.
+          # If the version is not yet published, keep the pinned version, which
+          # is always a published one.
           version=$(node -p "require('../package.json').version")
+          if [[ "$version" == *-* ]]; then
+            version=latest
+          fi
           if npm view "purecss@$version" version > /dev/null 2>&1; then
             npm install --no-save "purecss@$version"
           else

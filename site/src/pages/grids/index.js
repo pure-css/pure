@@ -800,6 +800,55 @@ function Grids() {
                     Using <code>box-sizing: border-box</code> keeps your markup cleaner, but has one minor drawback. Setting this property on all grid units makes it harder to override or unset the value later on. As an unopinionated library, Pure lets <code>box-sizing</code> remain at the default value of <code>content-box</code> and leaves the choice up to you.
                 </p>
 
+                <SectionHeader heading="Preview: Gutters and Auto-Fitting Grids" />
+
+                <p>
+                    The <code>3.3.0-rc.1</code> prerelease of Pure includes an opt-in preview of two additions to Pure Grids. The classes and properties may still change, so please share feedback in <a href="https://github.com/pure-css/pure/issues/1537">the proposal</a>.
+                </p>
+
+                <p>
+                    To try it, load <code>grids-next-min.css</code> after Pure. If you use responsive grids, load <code>grids-next-responsive-min.css</code> instead of <code>grids-responsive-min.css</code>. Your existing grids will look the same.
+                </p>
+
+                <CodeBlock>
+                    {stripIndent`
+                    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.3.0-rc.1/build/pure-min.css">
+                    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.3.0-rc.1/build/grids-next-min.css">
+                    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.3.0-rc.1/build/grids-next-responsive-min.css">
+                `}
+                </CodeBlock>
+
+                <p>
+                    With npm, run <code>npm install purecss@next</code> and load the same files from <code>purecss/build/</code>.
+                </p>
+
+                <p>
+                    To add gutters, set <code>--pure-grid-gap</code> on a grid. Units shrink to make room, so they still fit on one row. Use a length with a unit, such as <code>1rem</code> or <code>0px</code>. Nested grids use the same gap unless they set their own.
+                </p>
+
+                <CodeBlock>
+                    {stripIndent`
+                    <div class="pure-g" style="--pure-grid-gap: 1rem">
+                        <div class="pure-u-1 pure-u-md-1-3"> ... </div>
+                        <div class="pure-u-1 pure-u-md-2-3"> ... </div>
+                    </div>
+                `}
+                </CodeBlock>
+
+                <p>
+                    For a set of equal items, such as cards, use <code>pure-g-auto</code>. It fits as many columns as it can and needs no unit classes or breakpoints. Set the smallest column width with <code>--pure-grid-min</code>, which defaults to <code>16rem</code>.
+                </p>
+
+                <CodeBlock>
+                    {stripIndent`
+                    <div class="pure-g-auto" style="--pure-grid-min: 12rem; --pure-grid-gap: 1rem">
+                        <div> ... </div>
+                        <div> ... </div>
+                        <div> ... </div>
+                    </div>
+                `}
+                </CodeBlock>
+
                 <SectionHeader heading="Want to just use Grids?" />
 
                 <p>
