@@ -803,11 +803,23 @@ function Grids() {
                 <SectionHeader heading="Preview: Gutters and Auto-Fitting Grids" />
 
                 <p>
-                    Newer releases of Pure include an opt-in preview of two additions to Pure Grids. The classes and properties may still change, so please share feedback in <a href="https://github.com/pure-css/pure/issues/1537">the proposal</a>.
+                    The <code>3.3.0-rc.1</code> prerelease of Pure includes an opt-in preview of two additions to Pure Grids. The classes and properties may still change, so please share feedback in <a href="https://github.com/pure-css/pure/issues/1537">the proposal</a>.
                 </p>
 
                 <p>
-                    To try it, load <code>grids-next-min.css</code> after Pure. If you use responsive grids, load <code>grids-next-responsive-min.css</code> instead of <code>grids-responsive-min.css</code>. Both are in the <code>build/</code> folder of the <code>purecss</code> npm package. Your existing grids will look the same.
+                    To try it, load <code>grids-next-min.css</code> after Pure. If you use responsive grids, load <code>grids-next-responsive-min.css</code> instead of <code>grids-responsive-min.css</code>. Your existing grids will look the same.
+                </p>
+
+                <CodeBlock>
+                    {stripIndent`
+                    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.3.0-rc.1/build/pure-min.css">
+                    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.3.0-rc.1/build/grids-next-min.css">
+                    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.3.0-rc.1/build/grids-next-responsive-min.css">
+                `}
+                </CodeBlock>
+
+                <p>
+                    With npm, run <code>npm install purecss@next</code> and load the same files from <code>purecss/build/</code>.
                 </p>
 
                 <p>
