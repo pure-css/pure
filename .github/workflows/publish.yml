@@ -129,8 +129,24 @@ jobs:
           VERSION: ${{ steps.check.outputs.version }}
           PRERELEASE: ${{ steps.check.outputs.prerelease }}
 
+      # npm can take a few minutes to list a version after accepting it. The
+      # Deploy workflow links to the previous release if it runs before then.
+      - name: Wait for npm to list the new version
+        if: steps.check.outputs.publish == 'true'
+        run: |
+          deadline=$((SECONDS + 900))
+          until npm view "purecss@$VERSION" version > /dev/null 2>&1; do
+            if (( SECONDS >= deadline )); then
+              echo "::error::purecss@$VERSION was published, but npm still doesn't list it. Once it does, run the Deploy workflow to update the docs site."
+              exit 1
+            fi
+            sleep 10
+          done
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+
       # The Deploy run for this push started before the version was on npm, so
-      # it linked to the previous release. Redeploy now that it's published.
+      # it linked to the previous release. Redeploy now that npm lists it.
       - name: Redeploy the docs site
         if: steps.check.outputs.publish == 'true'
         run: gh workflow run deploy.yml --ref main

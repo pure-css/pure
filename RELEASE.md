@@ -69,11 +69,11 @@ This assumes the following repo's are cloned and `npm` installed:
   1. builds and tests Pure
   2. publishes it to npm with provenance, using [trusted publishing](https://docs.npmjs.com/trusted-publishers) (no npm token)
   3. tags the merged commit `v1.0.0` and creates a GitHub Release, with the HISTORY.md section as notes and `pure-1.0.0.tar.gz` attached
-  4. redeploys https://pure-css.github.io, whose CDN links and SRI hash come from the newly published package (no need to bump `purecss` in `site/package.json`)
+  4. waits for npm to list the new version, which can take a few minutes, then redeploys https://pure-css.github.io, whose CDN links and SRI hash come from the newly published package (no need to bump `purecss` in `site/package.json`)
 
   Versions like `1.0.0-rc.1` are published under npm's `next` tag as a GitHub pre-release. Versions ending in `-pre` are never published.
 
-  Don't run `npm publish` locally. If a step fails, fix the cause and re-run the workflow from the Actions tab. Steps that already succeeded are skipped.
+  Don't run `npm publish` locally. If a step fails, fix the cause and re-run the workflow from the Actions tab. Steps that already succeeded are skipped. If npm took too long to list the version, run the Deploy workflow instead.
 
 - [ ] **Verify**
 
