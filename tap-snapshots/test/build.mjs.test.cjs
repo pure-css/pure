@@ -1986,8 +1986,6 @@ html {
     text-rendering: auto;
 }
 
-/*csslint outline-none:false*/
-
 .pure-button {
     font-family: inherit;
     font-size: 100%;
@@ -2004,8 +2002,9 @@ html {
 .pure-button:focus {
     background-image: linear-gradient(transparent, rgba(0,0,0, 0.05) 40%, rgba(0,0,0, 0.10));
 }
-.pure-button:focus {
-    outline: 0;
+.pure-button:focus-visible {
+    outline: 2px solid #005FCC;
+    outline-offset: 2px;
 }
 .pure-button-active,
 .pure-button:active {
@@ -2044,6 +2043,12 @@ a.pure-button-selected {
     border-radius: 0;
     border-right: 1px solid rgba(0, 0, 0, 0.2);
 
+}
+
+/* Keep the next button from covering the focus outline. */
+.pure-button-group .pure-button:focus-visible {
+    position: relative;
+    z-index: 1;
 }
 
 .pure-button-group .pure-button:first-child {
@@ -2240,7 +2245,8 @@ since IE8 won't execute CSS that contains a CSS3 selector.
     border: 1px solid #ccc;
     background-color: white;
 }
-.pure-form select[multiple] {
+.pure-form select[multiple],
+.pure-form select[size]:not([size="1"]) {
     height: auto;
 }
 .pure-form label {
