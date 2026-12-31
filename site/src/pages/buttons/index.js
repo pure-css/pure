@@ -27,13 +27,17 @@ function Buttons() {
                 <SectionHeader heading="Disabled Buttons" />
 
                 <p>
-                    To mark a button as disabled, add the <code>pure-button-disabled</code> classname alongside <code>pure-button</code>.
-                    Alternatively, add the "disabled" attribute directly to your button.
+                    To disable a <code>&lt;button&gt;</code>, add the <code>disabled</code> attribute. Pure styles it automatically.
+                </p>
+
+                <p>
+                    Links don't have a <code>disabled</code> attribute. To disable one, add the <code>pure-button-disabled</code> classname alongside <code>pure-button</code>, remove
+                    its <code>href</code>, and add <code>role="link"</code> and <code>aria-disabled="true"</code>. The classname only changes how the button looks and blocks the mouse; it doesn't block the keyboard.
                 </p>
 
                 <Example>
-                    <button className="pure-button pure-button-disabled">A Disabled Button</button>
                     <button className="pure-button" disabled>A Disabled Button</button>
+                    <a className="pure-button pure-button-disabled" role="link" aria-disabled="true">A Disabled Link</a>
                 </Example>
 
                 <SectionHeader heading="Active Buttons" />

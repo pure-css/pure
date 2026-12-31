@@ -72,7 +72,7 @@ Units have no gutters. To add padding or borders, put them on an element inside 
 - `pure-button`: on an `<a>` or `<button>`.
 - `pure-button-primary`: the main action.
 - `pure-button-active`: looks pressed.
-- `pure-button-disabled`: looks disabled. On a `<button>`, use the `disabled` attribute instead.
+- `pure-button-disabled`: looks disabled. It doesn't block the keyboard. On a `<button>`, use the `disabled` attribute instead. On an `<a>`, also remove `href` and add `role="link" aria-disabled="true"`.
 - `pure-button-group`: wraps buttons to join them in a row.
 
 ```html

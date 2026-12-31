@@ -1,5 +1,11 @@
 # Pure Change History
 
+## NEXT
+
+- Buttons now show an outline when focused with the keyboard. To change it, style `.pure-button:focus-visible`.
+- `<select>` elements in `pure-form` with a `size` above 1 now grow to fit that many options.
+- The docs now cover how to disable buttons and links so that they also work for keyboard and screen reader users.
+
 ## 3.1.0 (2026-09-28)
 
 The CSS is unchanged from 3.0.0, apart from comments and the LICENSE link in the banner.
