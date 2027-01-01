@@ -3,7 +3,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
 import CodeBlock from '../../components/CodeBlock';
-import { filePercent, fileSize } from '../../lib/utils';
+import { attributePerLine, filePercent, fileSize } from '../../lib/utils';
 import './styles.css';
 
 const renderModuleSize = (filesizes) => {
@@ -42,7 +42,9 @@ function Home() {
                 </div>
 
                 <div className="hero-cta">
-                    <CodeBlock full={true} wrap={true}>{PURE_DOWNLOAD_SNIPPET}</CodeBlock>
+                    <div className="content">
+                        <CodeBlock>{attributePerLine(PURE_DOWNLOAD_SNIPPET)}</CodeBlock>
+                    </div>
 
                     <p>
                         <Link className="button-cta pure-button" to="/start/">Get Started</Link>

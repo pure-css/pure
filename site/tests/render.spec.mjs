@@ -184,3 +184,32 @@ test.describe('color mode', () => {
         await expect(page.locator('body')).toHaveCSS('background-color', DARK);
     });
 });
+
+test.describe('copy button', () => {
+    test.beforeEach(async ({ page, context, baseURL }) => {
+        const origin = new URL(baseURL).origin;
+        await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
+        await page.route((url) => url.origin !== origin, (route) => route.abort());
+    });
+
+    const clipboard = (page) => page.evaluate(() => navigator.clipboard.readText());
+
+    test('copies the code and says so', async ({ page }) => {
+        await page.goto('/buttons/', { waitUntil: 'networkidle' });
+
+        const block = page.locator('.code-block').first();
+        await block.getByRole('button', { name: 'Copy code' }).click();
+        await expect(block.getByRole('status')).toHaveText('Copied');
+        expect(await clipboard(page)).toBe((await block.locator('pre').textContent()).trim());
+
+        await expect(block.getByRole('status')).toHaveText('');
+    });
+
+    test('leaves the prompt out of commands', async ({ page }) => {
+        await page.goto('/tools/', { waitUntil: 'networkidle' });
+
+        await page.getByRole('button', { name: 'Copy code' }).first().click();
+        await expect(page.getByRole('status').first()).toHaveText('Copied');
+        expect(await clipboard(page)).toBe('npm install purecss --save');
+    });
+});
