@@ -1,3 +1,61 @@
+/* --------------------------
+ * Colors
+ * --------------------------
+ * Docusaurus sets data-theme on <html> before the page is drawn.
+*/
+
+:root {
+    --background: #fff;
+    --surface: rgb(250, 250, 250);
+    --text: #666;
+    --heading: rgb(75, 75, 75);
+    --link: #31739a;
+    --link-visited: #265778;
+    --border: #eee;
+    --border-strong: #ddd;
+    --table-border: #cbcbcb;
+    --table-heading: #e0e0e0;
+    --table-heading-text: #000;
+    --highlight-heading: rgb(255, 234, 133);
+    --highlight: rgb(255, 250, 229);
+    --highlight-code: rgb(255, 255, 243);
+    --code-inline-text: #333;
+    --code-background: #fefefe;
+    --code-text: #545454;
+    --code-comment: #696969;
+    --code-red: #d91e18;
+    --code-orange: #aa5d00;
+    --code-green: #008000;
+    --code-blue: #007faa;
+    --code-purple: #7928a1;
+}
+
+[data-theme='dark'] {
+    --background: #1b1b1d;
+    --surface: #26262a;
+    --text: #c3c3c8;
+    --heading: #e6e6ea;
+    --link: #7fc0e8;
+    --link-visited: #a5cbe3;
+    --border: #36363b;
+    --border-strong: #4a4a51;
+    --table-border: #4a4a51;
+    --table-heading: #36363b;
+    --table-heading-text: #f0f0f2;
+    --highlight-heading: #5c4d10;
+    --highlight: #353017;
+    --highlight-code: #47401f;
+    --code-inline-text: #e6e6ea;
+    --code-background: #26262a;
+    --code-text: #f8f8f2;
+    --code-comment: #d4d0ab;
+    --code-red: #ffa07a;
+    --code-orange: #f5ab35;
+    --code-green: #abe338;
+    --code-blue: #00e0e0;
+    --code-purple: #dcc6e0;
+}
+
 * {
     -webkit-box-sizing: border-box;
        -moz-box-sizing: border-box;
@@ -25,14 +83,14 @@ html, button, input, select, textarea,
 
 body {
     min-width: 320px;
-    background-color: #fff;
-    color: #666;
+    background-color: var(--background);
+    color: var(--text);
     line-height: 1.6;
 }
 
 h1, h2, h3, h4, h5, h6 {
     font-weight: bold;
-    color: rgb(75, 75, 75);
+    color: var(--heading);
 }
 h3 {
     font-size: 1.25em;
@@ -42,12 +100,12 @@ h4 {
 }
 
 a {
-    color: #31739a; /* block-background-text-normal */
+    color: var(--link); /* block-background-text-normal */
     text-decoration: none;
 }
 
 a:visited {
-    color: #265778; /* block-normal-text-normal */
+    color: var(--link-visited); /* block-normal-text-normal */
 }
 
 /* Underline links in running text so they don't rely on color alone. */
@@ -118,8 +176,8 @@ aside {
     margin: 0 auto;
     padding: 1em;
     text-align: center;
-    border-bottom: 1px solid #eee;
-    background: #fff;
+    border-bottom: 1px solid var(--border);
+    background: var(--background);
     letter-spacing: 0.05em;
 }
     .header h1 {
@@ -132,7 +190,7 @@ aside {
         font-weight: 100;
         line-height: 1.5;
         margin: 0;
-        color: #666;
+        color: var(--text);
         letter-spacing: -0.02em;
     }
 
@@ -154,7 +212,7 @@ aside {
     .content .content-subhead {
         margin: 2em 0 1em 0;
         font-weight: 300;
-        color: #666;
+        color: var(--text);
         position: relative;
     }
 
@@ -164,10 +222,10 @@ aside {
 
     .content .content-quote {
         font-family: "Georgia", serif;
-        color: #666;
+        color: var(--text);
         font-style: italic;
         line-height: 1.8;
-        border-left: 5px solid #ddd;
+        border-left: 5px solid var(--border-strong);
         padding-left: 1.5em;
     }
 
@@ -188,6 +246,10 @@ aside {
         }
     }
 
+    [data-theme='dark'] .content-link {
+        filter: invert(1);
+    }
+
 
 /* --------------------------
  * Code Styles
@@ -197,8 +259,8 @@ aside {
 pre,
 code {
     font-family: Consolas, Courier, monospace;
-    color: #333;
-    background: rgb(250, 250, 250);
+    color: var(--code-inline-text);
+    background: var(--surface);
 }
 
 code {
@@ -219,7 +281,7 @@ code {
 .code {
     margin-left: -1em;
     margin-right: -1em;
-    border: 1px solid #eee;
+    border: 1px solid var(--border);
     border-left-width: 0;
     border-right-width: 0;
     overflow-x: auto;
@@ -242,6 +304,64 @@ code {
     margin-top: 1em;
 }
 
+/* Pure doesn't have dark styles, so the docs darken its examples here. */
+[data-theme='dark'] .example-demo .pure-form input:not([type='checkbox'], [type='radio'], [type='file']),
+[data-theme='dark'] .example-demo .pure-form select,
+[data-theme='dark'] .example-demo .pure-form textarea {
+    background-color: var(--surface);
+    box-shadow: none;
+    color: var(--heading);
+}
+[data-theme='dark'] .example-demo .pure-form input:not(:focus),
+[data-theme='dark'] .example-demo .pure-form select:not(:focus),
+[data-theme='dark'] .example-demo .pure-form textarea:not(:focus) {
+    border-color: #77777f;
+}
+[data-theme='dark'] .example-demo .pure-form ::placeholder {
+    color: #a0a0a8;
+    opacity: 1;
+}
+[data-theme='dark'] .example-demo .pure-form input:focus:invalid:not([type='checkbox'], [type='radio'], [type='file']) {
+    color: #ff9d94;
+}
+[data-theme='dark'] .example-demo .pure-form input[disabled]:not([type='file']),
+[data-theme='dark'] .example-demo .pure-form input[readonly] {
+    background-color: var(--border);
+    color: #a0a0a8;
+}
+[data-theme='dark'] .example-demo .pure-form legend {
+    border-bottom-color: var(--border-strong);
+    color: var(--heading);
+}
+[data-theme='dark'] .example-demo .pure-form-message,
+[data-theme='dark'] .example-demo .pure-form-message-inline {
+    color: var(--text);
+}
+
+[data-theme='dark'] .example-demo .pure-menu-heading,
+[data-theme='dark'] .example-demo .pure-menu-link {
+    color: var(--text);
+}
+[data-theme='dark'] .example-demo .pure-menu-selected > .pure-menu-link {
+    color: #fff;
+}
+[data-theme='dark'] .example-demo .pure-menu-children {
+    background-color: var(--surface);
+}
+[data-theme='dark'] .example-demo .pure-menu-separator {
+    background-color: var(--border-strong);
+}
+[data-theme='dark'] .example-demo .pure-menu-active > .pure-menu-link,
+[data-theme='dark'] .example-demo .pure-menu-item:not(.pure-menu-disabled) > .pure-menu-link:hover,
+[data-theme='dark'] .example-demo .pure-menu-item:not(.pure-menu-disabled) > .pure-menu-link:focus {
+    background-color: var(--border);
+}
+
+[data-theme='dark'] .example-demo .pure-table-odd td,
+[data-theme='dark'] .example-demo .pure-table-striped tr:nth-child(2n-1) td {
+    background-color: var(--surface);
+}
+
 /* --------------------------
  * Footer Module Styles
  * --------------------------
@@ -249,10 +369,10 @@ code {
 
 .footer {
     font-size: 87.5%;
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--border);
     margin-top: 3.4286em;
     padding: 1.1429em;
-    background: rgb(250, 250, 250);
+    background: var(--surface);
 }
 
 .legal {
@@ -434,6 +554,26 @@ code {
     }
 
 
+    /* Light, dark or system color mode button */
+    .theme-toggle {
+        padding: 0.5em 0.625em;
+        border-top: 1px solid #333;
+    }
+        .theme-toggle button {
+            color: #999;
+        }
+        .theme-toggle button:hover,
+        .theme-toggle button:focus-visible {
+            background: #333;
+            color: #fff;
+        }
+
+    /* The menu is nearly the same color as the page in dark mode. */
+    [data-theme='dark'] #menu {
+        border-right: 1px solid var(--border);
+    }
+
+
 /* ---------------------
  * Smaller Module Styles
  * ---------------------
@@ -492,19 +632,29 @@ a.pure-button-primary {
     border-right-width: 0;
 }
 
+.content .pure-table,
+.content .pure-table th,
+.content .pure-table td {
+    border-color: var(--table-border);
+}
+.content .pure-table thead {
+    background-color: var(--table-heading);
+    color: var(--table-heading-text);
+}
+
 .table-responsive .mq-table {
     width: 100%;
     min-width: 44em;
 }
 .mq-table th.highlight {
-    background-color: rgb(255, 234, 133);
+    background-color: var(--highlight-heading);
 }
 .mq-table td.highlight {
-    background-color: rgb(255, 250, 229);
+    background-color: var(--highlight);
 }
 .mq-table th.highlight code,
 .mq-table td.highlight code {
-    background: rgb(255, 255, 243);
+    background: var(--highlight-code);
 }
 .mq-table-mq code {
     font-size: 0.875em;
@@ -516,10 +666,10 @@ a.pure-button-primary {
 */
 
 .grids-example {
-    background: rgb(250, 250, 250);
+    background: var(--surface);
     margin: 2em auto;
-    border-top: 1px solid #ddd;
-    border-bottom: 1px solid #ddd;
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
 }
 
 /* --------------------------

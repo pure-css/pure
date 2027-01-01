@@ -3,6 +3,7 @@ import Head from '@docusaurus/Head';
 import isInternalUrl from '@docusaurus/isInternalUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import LayoutProvider from '@theme/Layout/Provider';
 
 import Menu from '../../components/Menu';
 import Footer from '../../components/Footer';
@@ -53,7 +54,7 @@ function Layout(props) {
     });
 
     return (
-        <>
+        <LayoutProvider>
             <Head>
                 <meta charset="utf-8" />
                 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -91,7 +92,7 @@ function Layout(props) {
                     <Footer siteConfig={siteConfig} />
                 </main>
             </div>
-        </>
+        </LayoutProvider>
     );
 }
 

@@ -1,7 +1,7 @@
 .layout-item {
     margin-top: 2em;
     padding-top: 2em;
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--border);
 }
 .layout-item-screenshot {
     text-align: center;
@@ -37,7 +37,7 @@
 .layout-item-module a:link,
 .layout-item-module a:visited {
     text-transform: capitalize;
-    color: rgb(75, 75, 75);
+    color: var(--heading);
     padding: 0 0.5714em;
     line-height: 1.75;
     display: block;

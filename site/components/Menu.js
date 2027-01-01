@@ -1,4 +1,5 @@
 import Link from '@docusaurus/Link';
+import ThemeToggle from './ThemeToggle';
 
 function Menu() {
     return (
@@ -55,6 +56,7 @@ function Menu() {
                         </li>
                     </ul>
                 </div>
+                <ThemeToggle />
             </div>
         </>
     );

@@ -140,3 +140,47 @@ for (const path of EXPECTED_PAGES) {
         expect(size.contentLeft, 'content should stay in place under the menu').toBe(0);
     });
 }
+
+test.describe('color mode', () => {
+    const LIGHT = 'rgb(255, 255, 255)';
+    const DARK = 'rgb(27, 27, 29)';
+
+    test.beforeEach(async ({ page, baseURL }) => {
+        const origin = new URL(baseURL).origin;
+        await page.route((url) => url.origin !== origin, (route) => route.abort());
+    });
+
+    test('follows the system setting', async ({ page }) => {
+        await page.emulateMedia({ colorScheme: 'dark' });
+        await page.goto('/forms/', { waitUntil: 'networkidle' });
+        await expect(page.locator('body')).toHaveCSS('background-color', DARK);
+        // The docs darken the examples too, though Pure has no dark styles.
+        await expect(page.locator('.example-demo input').first()).toHaveCSS('background-color', 'rgb(38, 38, 42)');
+
+        await page.emulateMedia({ colorScheme: 'light' });
+        await expect(page.locator('body')).toHaveCSS('background-color', LIGHT);
+    });
+
+    test('can be changed from the menu and is remembered', async ({ page }) => {
+        await page.emulateMedia({ colorScheme: 'light' });
+        await page.goto('/', { waitUntil: 'networkidle' });
+
+        const isMobile = test.info().project.name === 'mobile';
+        if (isMobile) {
+            await page.locator('#menuLink').click();
+        }
+
+        // The button goes from the system setting to light, then dark.
+        const toggle = page.locator('.theme-toggle button');
+        await toggle.click();
+        await expect(page.locator('html')).toHaveAttribute('data-theme-choice', 'light');
+        await toggle.click();
+        await expect(page.locator('body')).toHaveCSS('background-color', DARK);
+        if (isMobile) {
+            await expect(page.locator('#menu')).toHaveClass(/\bactive\b/);
+        }
+
+        await page.goto('/grids/', { waitUntil: 'networkidle' });
+        await expect(page.locator('body')).toHaveCSS('background-color', DARK);
+    });
+});
