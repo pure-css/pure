@@ -100,24 +100,11 @@ function Extend() {
                 <SectionHeader heading="Pure + Bootstrap + JavaScript" />
 
                 <p>
-                    Pure plays well with other libraries, including Bootstrap. As a developer, you can pull in Pure as a foundational CSS framework, and then include specific Bootstrap modules that your application may require. There are several benefits to doing this:
+                    Pure plays well with other libraries, including Bootstrap. You can use Pure as your foundation for layout, forms and buttons, and add Bootstrap for interactive components such as modals. All of Pure's class names start with <code>pure-</code>, so they don't collide with Bootstrap's.
                 </p>
 
-                <ul>
-                    <li>
-                        <p>
-                            Your website or webapp's CSS will be a lot smaller &mdash; up to <em>5X smaller</em> in some cases!
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            You get Pure's minimalist look that's easy to build on top of. No need to overwrite styles!
-                        </p>
-                    </li>
-                </ul>
-
                 <p>
-                    For example, here's a Bootstrap Modal. It's created by including the Pure CSS Rollup, and just adding Bootstrap's <a href="https://getbootstrap.com/docs/5.0/components/modal/">Modal component</a> CSS and JS plugin.
+                    For example, here's a Bootstrap <a href="https://getbootstrap.com/docs/5.3/components/modal/">Modal</a> with a Pure form and Pure buttons inside. Add it to a page that already includes Pure:
                 </p>
 
                 <CodeBlock>
@@ -137,7 +124,7 @@ function Extend() {
                                 </div>
                                 <div class="modal-body">
                                     <p>
-                                        This modal is launched by including <em>just</em> the <code>modal.css</code> and <code>modal.js</code> file from Bootstrap, and including Pure to drive all low-level styles. The result is a fully-functional Modal using just a fraction of the CSS.
+                                        Bootstrap provides this modal. Pure styles the form and the buttons.
                                     </p>
                                     <form class="pure-form pure-form-stacked">
                                         <legend>A Stacked Form</legend>
@@ -163,10 +150,14 @@ function Extend() {
                             </div>
                         </div>
                     </div>
-                    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-                    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+                    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+                    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
                     `}
                 </CodeBlock>
+
+                <p>
+                    This loads all of Bootstrap's CSS and JavaScript, which is the easiest way to get started. To keep your CSS small, use Bootstrap's Sass files to <a href="https://getbootstrap.com/docs/5.3/customize/sass/#importing">import only the parts you need</a>.
+                </p>
             </div>
         </Layout>
     );

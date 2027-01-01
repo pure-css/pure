@@ -11,7 +11,7 @@
     vertical-align: baseline;
 }
 .grids-unit .grids-unit-width {
-    font-family: Consolas, 'Liberation Mono', Courier, monospace;
+    font-family: var(--font-code);
 }
 .grids-unit-details {
     position: relative;
@@ -39,5 +39,5 @@
     padding: 0;
     border-width: 1px 0 0;
     text-align: left;
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: var(--font);
 }

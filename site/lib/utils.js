@@ -7,16 +7,6 @@ export function fileSize({ module, decimals = 1, filesizes }) {
 }
 
 /**
- * Calculates the module percentage size against all modules
- */
-export function filePercent({ modules, module, filesizes }) {
-    const total = modules.reduce((size, m) => {
-        return size + filesizes[m];
-    }, 0);
-    return (filesizes[module] / total * 100).toFixed(4) + '%';
-}
-
-/**
  * Generic click handler for pages
  */
 export function handleClick(e) {

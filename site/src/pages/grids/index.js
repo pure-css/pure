@@ -652,7 +652,7 @@ function Grids() {
                         </div>
                     </div>
                     <div className="pure-u-1">
-                        <img className="pure-img" src="https://s3.amazonaws.com/ooomf-com-files/wjNV6gWuQkqeuH8txHc9_sylwiabartyzel_unsplash_tatry_03.jpg" alt="By Sylwia Bartyzel from unsplash.com"  />
+                        <img className="pure-img" src="https://24.media.tumblr.com/d6b9403c704c3e5aa1725c106e8a9430/tumblr_mvyxd9PUpZ1st5lhmo1_1280.jpg" alt="Coastline from the air, by Dillon McIntosh" />
                     </div>
                     <div className="pure-u-2-5">
                         <div className="l-box">
@@ -733,7 +733,8 @@ function Grids() {
                         <img className="pure-img" src="http://farm8.staticflickr.com/7478/16185861115_4ed6353a97.jpg" alt="Miami" />
                     </div>
                     <div className="pure-u-1-4 pure-u-lg-1-8">
-                        <img className="pure-img" src="http://farm3.staticflickr.com/4068/4666556755_091acf3253.jpg" alt="BCE Place, Toronto" />
+                        {/* Cropped to a square, like the other photos in this row. */}
+                        <img className="pure-img" src="https://24.media.tumblr.com/e100564a3e73c9456acddb9f62f96c79/tumblr_mufs8mix841st5lhmo1_1280.jpg" alt="Bridge, by Charlie Foster" style={{ aspectRatio: '1', objectFit: 'cover' }} />
                     </div>
                     <div className="pure-u-1-4 pure-u-lg-1-8">
                         <img className="pure-img" src="http://farm6.staticflickr.com/7313/13136053333_f04b335933.jpg" alt="Banff" />

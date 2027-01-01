@@ -141,9 +141,19 @@ for (const path of EXPECTED_PAGES) {
     });
 }
 
+test('the menu marks the current page', async ({ page, baseURL }) => {
+    const origin = new URL(baseURL).origin;
+    await page.route((url) => url.origin !== origin, (route) => route.abort());
+    await page.goto('/buttons/', { waitUntil: 'networkidle' });
+
+    const current = page.locator('#menu [aria-current="page"]');
+    await expect(current).toHaveCount(1);
+    await expect(current).toHaveText('Buttons');
+});
+
 test.describe('color mode', () => {
     const LIGHT = 'rgb(255, 255, 255)';
-    const DARK = 'rgb(27, 27, 29)';
+    const DARK = 'rgb(18, 23, 28)';
 
     test.beforeEach(async ({ page, baseURL }) => {
         const origin = new URL(baseURL).origin;
@@ -155,7 +165,7 @@ test.describe('color mode', () => {
         await page.goto('/forms/', { waitUntil: 'networkidle' });
         await expect(page.locator('body')).toHaveCSS('background-color', DARK);
         // The docs darken the examples too, though Pure has no dark styles.
-        await expect(page.locator('.example-demo input').first()).toHaveCSS('background-color', 'rgb(38, 38, 42)');
+        await expect(page.locator('.example-demo input').first()).toHaveCSS('background-color', 'rgb(25, 32, 39)');
 
         await page.emulateMedia({ colorScheme: 'light' });
         await expect(page.locator('body')).toHaveCSS('background-color', LIGHT);
@@ -241,9 +251,10 @@ test.describe('copy button', () => {
 test('only code that scrolls sideways can be focused', async ({ page, baseURL }) => {
     const origin = new URL(baseURL).origin;
     await page.route((url) => url.origin !== origin, (route) => route.abort());
+    // The CDN snippet's hash is too long for its box on a small screen.
+    await page.setViewportSize({ width: 400, height: 800 });
     await page.goto('/start/', { waitUntil: 'networkidle' });
 
-    // The CDN snippet's hash is too long for its box at any screen size.
     const code = page.locator('.code-block pre').first();
     await expect(code).toHaveAttribute('tabindex', '0');
     await expect(code).toHaveRole('group');

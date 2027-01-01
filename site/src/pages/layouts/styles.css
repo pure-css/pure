@@ -4,7 +4,11 @@
     border-top: 1px solid var(--border);
 }
 .layout-item-screenshot {
-    text-align: center;
+    margin-bottom: 1em;
+}
+.layout-item-screenshot img {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
 }
 .layout-item-head {
     margin-top: 0; /* so that the .layout-item-head lines up with the image */
