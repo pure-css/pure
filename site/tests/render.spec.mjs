@@ -205,6 +205,30 @@ test.describe('copy button', () => {
         await expect(block.getByRole('status')).toHaveText('');
     });
 
+    test('works from the keyboard', async ({ page }) => {
+        await page.goto('/tools/', { waitUntil: 'networkidle' });
+
+        const button = page.getByRole('button', { name: 'Copy code' }).first();
+        await button.focus();
+        for (const key of ['Enter', 'Space']) {
+            await page.evaluate(() => navigator.clipboard.writeText(''));
+            await page.keyboard.press(key);
+            await expect.poll(() => clipboard(page)).toBe('npm install purecss --save');
+            await expect(button).toBeFocused();
+        }
+        await expect(button).toHaveCSS('outline-style', 'solid');
+    });
+
+    test('says when copying fails', async ({ page }) => {
+        await page.goto('/tools/', { waitUntil: 'networkidle' });
+        await page.evaluate(() => {
+            navigator.clipboard.writeText = () => Promise.reject(new Error('blocked'));
+        });
+
+        await page.getByRole('button', { name: 'Copy code' }).first().click();
+        await expect(page.getByRole('status').first()).toHaveText('Copy failed');
+    });
+
     test('leaves the prompt out of commands', async ({ page }) => {
         await page.goto('/tools/', { waitUntil: 'networkidle' });
 
