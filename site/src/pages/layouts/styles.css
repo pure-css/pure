@@ -46,6 +46,10 @@
     line-height: 1.75;
     display: block;
 }
+/* These are already the usual hover color, so they change to the link color. */
+.layout-item-module a:hover {
+    color: var(--link);
+}
 .layout-item-content .pure-button {
     margin-right: 5px;
 }

@@ -121,6 +121,11 @@ a:visited {
     color: var(--link-visited); /* block-normal-text-normal */
 }
 
+/* Buttons, menus and the size chart have their own hover styles. */
+a:not(.pure-button, .pure-menu-link, .size-chart-item):hover {
+    color: var(--heading);
+}
+
 /* Underline links in running text so they don't rely on color alone. */
 p a:not(.pure-button),
 li a:not(.pure-button):not(.pure-menu-link),
@@ -534,6 +539,7 @@ code {
     #menu .pure-menu-link:hover,
     #menu .pure-menu-link:focus {
         background: var(--border);
+        color: var(--heading);
     }
     #menu .pure-menu-link.active {
         background: var(--accent-soft);
