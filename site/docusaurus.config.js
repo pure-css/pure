@@ -36,10 +36,9 @@ module.exports = {
             },
         ],
         [
-            '@docusaurus/plugin-google-analytics',
+            '@docusaurus/plugin-google-gtag',
             {
-                trackingID: 'UA-41480445-1',
-                anonymizeIP: true,
+                trackingID: 'G-4B8JLL73NY',
             },
         ],
     ],
