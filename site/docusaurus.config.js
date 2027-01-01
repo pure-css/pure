@@ -51,6 +51,11 @@ module.exports = {
         }
     ],
     themes: ['@docusaurus/theme-classic'],
+    themeConfig: {
+        colorMode: {
+            respectPrefersColorScheme: true,
+        },
+    },
     trailingSlash: true,
     customFields: {
         PURE_DOWNLOAD_SNIPPET,

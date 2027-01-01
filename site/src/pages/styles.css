@@ -15,6 +15,7 @@ table tr:nth-child(2n) {
 
 .hero {
   display: block;
+  background: var(--background);
   padding: 0;
   text-align: center;
 }
@@ -29,6 +30,9 @@ table tr:nth-child(2n) {
   max-width: 419px;
   margin: 40px 0;
 }
+[data-theme='dark'] .hero-titles .logo {
+  content: url('/img/logo_pure_dark@2x.png');
+}
 .hero-site {
   font-size: 400%;
   font-weight: 200;
@@ -40,7 +44,7 @@ table tr:nth-child(2n) {
   font-weight: 200;
   line-height: 1.5;
   margin: 0 0 1em;
-  color: #666;
+  color: var(--text);
 }
 
 a:hover {
@@ -58,9 +62,9 @@ a.button-cta {
 }
 
 a.button-secondary {
-  background: #fff;
-  color: #666;
-  border: 1px solid #ddd;
+  background: var(--background);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
 }
 
 .size-chart {
@@ -144,7 +148,7 @@ a.size-chart-item {
 }
 
 .marketing {
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border);
   margin-top: 1em;
   margin-bottom: 1em;
   padding-bottom: 2em;

@@ -15,7 +15,7 @@
 }
 .grids-unit-details {
     position: relative;
-    background: #fafafa
+    background: var(--surface);
 }
 .grids-unit-classnames {
     position: absolute;
@@ -31,7 +31,7 @@
 }
 .grids-unit-bar {
     height: 2em;
-    background: #eee;
+    background: var(--border);
 }
 
 /* hack - start.css is being pulled in, overwrite for now */
