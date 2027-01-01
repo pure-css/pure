@@ -24,3 +24,6 @@ export function handleClick(e) {
     e.stopPropagation();
     e.nativeEvent.stopImmediatePropagation();
 }
+
+// put each attribute of an HTML tag on its own line
+export const attributePerLine = (tag) => tag.replace(/ (?=[\w-]+=")/g, '\n  ');

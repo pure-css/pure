@@ -3,6 +3,7 @@ import Layout from '../../theme/Layout';
 import Header from '../../../components/Header';
 import SectionHeader from '../../../components/SectionHeader';
 import CodeBlock from '../../../components/CodeBlock';
+import { attributePerLine } from '../../../lib/utils';
 import { stripIndent } from 'common-tags';
 import './styles.css';
 
@@ -28,11 +29,9 @@ function Start() {
                 <p>
                   You can add Pure to your page via the <b>free jsDelivr CDN</b>. Just add the following <code>&lt;link&gt;</code> element into your page's <code>&lt;head&gt;</code>, before your project's stylesheets.
                 </p>
-            </div>
 
-            <CodeBlock full={true} wrap={true}>{PURE_DOWNLOAD_SNIPPET}</CodeBlock>
+                <CodeBlock>{attributePerLine(PURE_DOWNLOAD_SNIPPET)}</CodeBlock>
 
-            <div className="content">
                 <aside>
                     <p>
                       Alternatively, <a href="/customize/">check out other CDNs</a> that host Pure or you can install Pure via a <a href="/tools/">package manager</a>.
@@ -44,13 +43,11 @@ function Start() {
                 <p>
                   The viewport <code>meta</code> element lets you control the the width and scale of the viewport on mobile browsers. Since you're building a responsive website, you want the width to be equal to the device's native width. Add this into your page's <code>&lt;head&gt;</code>.
                 </p>
-            </div>
 
-            <CodeBlock full={true} wrap={true}>
-                {'<meta name="viewport" content="width=device-width, initial-scale=1">'}
-            </CodeBlock>
+                <CodeBlock>
+                    {attributePerLine('<meta name="viewport" content="width=device-width, initial-scale=1">')}
+                </CodeBlock>
 
-            <div className="content">
                 <SectionHeader heading="Understand Pure Grids" />
 
                 <p>

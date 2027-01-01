@@ -300,8 +300,54 @@ code {
     white-space: pre-wrap;
     word-wrap: break-word;
 }
-.example .code {
+.example .code-block {
     margin-top: 1em;
+}
+
+.code-block {
+    position: relative;
+    text-align: left;
+}
+/* Keep code clear of the copy button. (The highlighter sets padding inline.) */
+.code-block pre {
+    padding-right: 44px !important;
+}
+.code-block pre:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: -2px; /* .code would clip it */
+}
+.code-copy {
+    position: absolute;
+    top: 4px;
+    right: calc(4px - 1em); /* .code is 1em wider than its parent on each side */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background: var(--code-background);
+    color: var(--text);
+    cursor: pointer;
+}
+.code-copy:hover {
+    background: var(--border);
+    color: var(--heading);
+}
+.code-copy:focus-visible {
+    outline: 2px solid var(--link);
+}
+/* Only for screen readers. */
+.code-copy-status {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
 }
 
 /* Pure doesn't have dark styles, so the docs darken its examples here. */
@@ -673,27 +719,6 @@ a.pure-button-primary {
 }
 
 /* --------------------------
- * State Rules
- * --------------------------
-*/
-
-
-.is-code-full {
-    text-align: center;
-}
-.is-code-full .code {
-    margin-left: auto;
-    margin-right: auto;
-}
-.is-code-full code {
-    display: inline-block;
-    max-width: 768px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-
-/* --------------------------
  * Responsive Styles
  * --------------------------
 */
@@ -747,6 +772,9 @@ a.pure-button-primary {
         margin-right: auto;
         border-left-width: 1px;
         border-right-width: 1px;
+    }
+    .code-copy {
+        right: 4px;
     }
 
     .table-responsive {

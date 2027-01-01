@@ -184,3 +184,81 @@ test.describe('color mode', () => {
         await expect(page.locator('body')).toHaveCSS('background-color', DARK);
     });
 });
+
+test.describe('copy button', () => {
+    test.beforeEach(async ({ page, context, baseURL }) => {
+        const origin = new URL(baseURL).origin;
+        await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
+        await page.route((url) => url.origin !== origin, (route) => route.abort());
+    });
+
+    const clipboard = (page) => page.evaluate(() => navigator.clipboard.readText());
+
+    test('copies the code and says so', async ({ page }) => {
+        await page.goto('/buttons/', { waitUntil: 'networkidle' });
+
+        const block = page.locator('.code-block').first();
+        await block.getByRole('button', { name: 'Copy code' }).click();
+        await expect(block.getByRole('status')).toHaveText('Copied');
+        expect(await clipboard(page)).toBe((await block.locator('pre').textContent()).trim());
+
+        await expect(block.getByRole('status')).toHaveText('');
+    });
+
+    test('works from the keyboard', async ({ page }) => {
+        await page.goto('/tools/', { waitUntil: 'networkidle' });
+
+        const button = page.getByRole('button', { name: 'Copy code' }).first();
+        await button.focus();
+        for (const key of ['Enter', 'Space']) {
+            await page.evaluate(() => navigator.clipboard.writeText(''));
+            await page.keyboard.press(key);
+            await expect.poll(() => clipboard(page)).toBe('npm install purecss --save');
+            await expect(button).toBeFocused();
+        }
+        await expect(button).toHaveCSS('outline-style', 'solid');
+    });
+
+    test('says when copying fails', async ({ page }) => {
+        await page.goto('/tools/', { waitUntil: 'networkidle' });
+        await page.evaluate(() => {
+            navigator.clipboard.writeText = () => Promise.reject(new Error('blocked'));
+        });
+
+        await page.getByRole('button', { name: 'Copy code' }).first().click();
+        await expect(page.getByRole('status').first()).toHaveText('Copy failed');
+    });
+
+    test('leaves the prompt out of commands', async ({ page }) => {
+        await page.goto('/tools/', { waitUntil: 'networkidle' });
+
+        await page.getByRole('button', { name: 'Copy code' }).first().click();
+        await expect(page.getByRole('status').first()).toHaveText('Copied');
+        expect(await clipboard(page)).toBe('npm install purecss --save');
+    });
+});
+
+test('only code that scrolls sideways can be focused', async ({ page, baseURL }) => {
+    const origin = new URL(baseURL).origin;
+    await page.route((url) => url.origin !== origin, (route) => route.abort());
+    await page.goto('/start/', { waitUntil: 'networkidle' });
+
+    // The CDN snippet's hash is too long for its box at any screen size.
+    const code = page.locator('.code-block pre').first();
+    await expect(code).toHaveAttribute('tabindex', '0');
+    await expect(code).toHaveRole('group');
+    await expect(code).toHaveAccessibleName('Code example');
+
+    await code.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => code.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+
+    // Every block should match whether it scrolls, before and after a resize.
+    const mismatches = () => page.locator('.code-block pre').evaluateAll((blocks) => blocks
+        .filter((el) => (el.scrollWidth > el.clientWidth) !== el.hasAttribute('tabindex')).length);
+    await expect.poll(mismatches).toBe(0);
+    await page.setViewportSize({ width: 2000, height: 800 });
+    await expect.poll(mismatches).toBe(0);
+    await page.setViewportSize({ width: 340, height: 800 });
+    await expect.poll(mismatches).toBe(0);
+});
