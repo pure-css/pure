@@ -82,8 +82,6 @@ function Layout(props) {
                 )}
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="google-site-verification" content="4Vwl0ECmIrHsoK0rSTN3orQJLvIKWfcQCq4IeHCYZOY" />
-
-                <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway:200" />
             </Head>
             <div id="layout">
                 <Menu />

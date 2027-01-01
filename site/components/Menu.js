@@ -1,5 +1,36 @@
 import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import ThemeToggle from './ThemeToggle';
+
+const GROUPS = [
+    {
+        label: 'Start',
+        links: [
+            { title: 'Get Started', to: '/start/' },
+            { title: 'Layouts', to: '/layouts/' },
+        ],
+    },
+    {
+        label: 'Modules',
+        links: [
+            { title: 'Base', to: '/base/' },
+            { title: 'Grids', to: '/grids/' },
+            { title: 'Forms', to: '/forms/' },
+            { title: 'Buttons', to: '/buttons/' },
+            { title: 'Tables', to: '/tables/' },
+            { title: 'Menus', to: '/menus/' },
+        ],
+    },
+    {
+        label: 'More',
+        links: [
+            { title: 'Tools', to: '/tools/' },
+            { title: 'Customize', to: '/customize/' },
+            { title: 'Extend', to: '/extend/' },
+            { title: 'Releases', href: 'https://github.com/pure-css/pure/releases/' },
+        ],
+    },
+];
 
 function Menu() {
     return (
@@ -7,55 +38,28 @@ function Menu() {
             <a href="#menu" id="menuLink" className="menu-link" aria-label="Menu" aria-controls="menu" aria-expanded="false">
                 <span></span>
             </a>
-            
-            <div id="menu">
-                <div className="pure-menu">
-                    <Link className="pure-menu-heading" to="/">Pure</Link>
 
-                    <ul className="pure-menu-list">
-                        <li className="pure-menu-item">
-                            <Link to="/start/" className="pure-menu-link">Get Started</Link>
-                        </li>
-                        <li className="pure-menu-item">
-                            <Link to="/layouts/" className="pure-menu-link">Layouts</Link>
-                        </li>
-                        <li className="pure-menu-item menu-item-divided">
-                            <Link to="/base/" className="pure-menu-link">Base</Link>
-                        </li>
-                        <li className="pure-menu-item">
-                            <Link to="/grids/" className="pure-menu-link">Grids</Link>
-                        </li>
-                        <li className="pure-menu-item">
-                            <Link to="/forms/" className="pure-menu-link">Forms</Link>
-                        </li>
-                        <li className="pure-menu-item">
-                            <Link to="/buttons/" className="pure-menu-link">Buttons</Link>
-                        </li>
-                        <li className="pure-menu-item">
-                            <Link to="/tables/" className="pure-menu-link">Tables</Link>
-                        </li>
-                        <li className="pure-menu-item">
-                            <Link to="/menus/" className="pure-menu-link">Menus</Link>
-                        </li>
-                        <li className="pure-menu-item menu-item-divided">
-                            <Link to="/tools/" className="pure-menu-link">Tools</Link>
-                        </li>
-                        <li className="pure-menu-item">
-                            <Link to="/customize/" className="pure-menu-link">Customize</Link>
-                        </li>
-                        <li className="pure-menu-item">
-                            <Link to="/extend/" className="pure-menu-link">Extend</Link>
-                        </li>
-                        {/*
-                        <li className="pure-menu-item">
-                            <a href="http://blog.purecss.io/" className="pure-menu-link">Blog</a>
-                        </li>
-                        */}
-                        <li className="pure-menu-item">
-                            <a href="https://github.com/pure-css/pure/releases/" className="pure-menu-link">Releases</a>
-                        </li>
-                    </ul>
-                </div>
+            <div id="menu">
+                <Link className="menu-logo" to="/">
+                    <img className="logo" src={useBaseUrl('img/logo_pure@2x.png')} alt="Pure" width="139" height="24" />
+                </Link>
+
+                {GROUPS.map(({ label, links }) => (
+                    <div key={label} className="pure-menu">
+                        <span id={`menu-${label.toLowerCase()}`} className="menu-label">{label}</span>
+
+                        <ul className="pure-menu-list" aria-labelledby={`menu-${label.toLowerCase()}`}>
+                            {links.map(({ title, to, href }) => (
+                                <li key={title} className="pure-menu-item">
+                                    {/* isNavLink marks the link to the current page. */}
+                                    {to
+                                        ? <Link to={to} isNavLink className="pure-menu-link">{title}</Link>
+                                        : <a href={href} className="pure-menu-link">{title}</a>}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
                 <ThemeToggle />
             </div>
         </>

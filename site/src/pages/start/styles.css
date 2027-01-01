@@ -147,7 +147,7 @@
 }
 
 .grids-example [class *= "pure-u"] {
-    font-family: Consolas, 'Liberation Mono', Courier, monospace;
+    font-family: var(--font-code);
     text-align: center;
     padding: 1em 0;
     border: 1px solid var(--border-strong);

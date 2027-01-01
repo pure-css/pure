@@ -45,16 +45,13 @@ function Menus() {
                         }
                     `}} />
                     <div className="pure-menu custom-restricted-width">
-                        <span className="pure-menu-heading">Yahoo Sites</span>
+                        <span className="pure-menu-heading">Products</span>
                         <ul className="pure-menu-list">
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Flickr</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Messenger</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Sports</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Finance</a></li>
-                            <li className="pure-menu-heading">More Sites</li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Games</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">News</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">OMG!</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Overview</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Pricing</a></li>
+                            <li className="pure-menu-heading">Resources</li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Guides</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Blog</a></li>
                         </ul>
                     </div>
                 </Example>
@@ -69,9 +66,9 @@ function Menus() {
                     <div className="pure-menu pure-menu-horizontal">
                         <a href="#" className="pure-menu-heading pure-menu-link">BRAND</a>
                         <ul className="pure-menu-list">
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">News</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Sports</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Finance</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Products</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Pricing</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">About</a></li>
                         </ul>
                     </div>
                 </Example>
@@ -110,8 +107,8 @@ function Menus() {
                                 <a href="#" id="menuLink1" className="pure-menu-link">Contact</a>
                                 <ul className="pure-menu-children">
                                     <li className="pure-menu-item"><a href="#" className="pure-menu-link">Email</a></li>
-                                    <li className="pure-menu-item"><a href="#" className="pure-menu-link">Twitter</a></li>
-                                    <li className="pure-menu-item"><a href="#" className="pure-menu-link">Tumblr Blog</a></li>
+                                    <li className="pure-menu-item"><a href="#" className="pure-menu-link">Phone</a></li>
+                                    <li className="pure-menu-item"><a href="#" className="pure-menu-link">Live Chat</a></li>
                                 </ul>
                             </li>
                         </ul>
@@ -127,15 +124,12 @@ function Menus() {
                 <Example>
                     <div className="pure-menu custom-restricted-width">
                         <ul className="pure-menu-list">
-                            <li className="pure-menu-item pure-menu-selected"><a href="#" className="pure-menu-link">Flickr</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Messenger</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Sports</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Finance</a></li>
+                            <li className="pure-menu-item pure-menu-selected"><a href="#" className="pure-menu-link">Home</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Products</a></li>
                             <li className="pure-menu-item pure-menu-has-children">
                                 <a href="#" id="menuLink1" className="pure-menu-link">More</a>
                                 <ul className="pure-menu-children">
-                                    <li className="pure-menu-item"><a href="#" className="pure-menu-link">Autos</a></li>
-                                    <li className="pure-menu-item"><a href="#" className="pure-menu-link">Flickr</a></li>
+                                    <li className="pure-menu-item"><a href="#" className="pure-menu-link">About</a></li>
                                     <li className="pure-menu-item pure-menu-has-children">
                                         <a href="#" id="menuLink1" className="pure-menu-link">Even More</a>
                                         <ul className="pure-menu-children">
@@ -158,21 +152,19 @@ function Menus() {
 
                 <Example>
                     <div className="pure-menu pure-menu-horizontal pure-menu-scrollable">
-                        <a href="#" className="pure-menu-link pure-menu-heading">Yahoo</a>
+                        <a href="#" className="pure-menu-link pure-menu-heading">BRAND</a>
                         <ul className="pure-menu-list">
                             <li className="pure-menu-item"><a href="#" className="pure-menu-link">Home</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Flickr</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Messenger</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Sports</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Finance</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Autos</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Beauty</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Movies</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Small Business</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Cricket</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Tech</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">World</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">News</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Products</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Features</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Pricing</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Customers</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Case Studies</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Integrations</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Guides</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Tutorials</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Events</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Blog</a></li>
                             <li className="pure-menu-item"><a href="#" className="pure-menu-link">Support</a></li>
                         </ul>
                     </div>
@@ -196,21 +188,19 @@ function Menus() {
                         }
                     `}} />
                     <div className="pure-menu pure-menu-scrollable custom-restricted">
-                        <a href="#" className="pure-menu-link pure-menu-heading">Yahoo</a>
+                        <a href="#" className="pure-menu-link pure-menu-heading">BRAND</a>
                         <ul className="pure-menu-list">
                             <li className="pure-menu-item"><a href="#" className="pure-menu-link">Home</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Flickr</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Messenger</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Sports</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Finance</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Autos</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Beauty</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Movies</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Small Business</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Cricket</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Tech</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">World</a></li>
-                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">News</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Products</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Features</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Pricing</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Customers</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Case Studies</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Integrations</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Guides</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Tutorials</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Events</a></li>
+                            <li className="pure-menu-item"><a href="#" className="pure-menu-link">Blog</a></li>
                             <li className="pure-menu-item"><a href="#" className="pure-menu-link">Support</a></li>
                         </ul>
                     </div>

@@ -16,82 +16,105 @@ table tr:nth-child(2n) {
 .hero {
   display: block;
   background: var(--background);
+  max-width: 880px;
+  margin: 0 auto;
   padding: 0;
-  text-align: center;
 }
 .hero-titles {
-  font-family: "Raleway", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  padding: 0 1em;
-  margin: 2em auto;
-  max-width: 768px;
+  padding: 4.5em 1em 0; /* leaves room for the menu button on small screens */
 }
+/* The menu has the logo too, but it's hidden on small screens. */
 .hero-titles .logo {
-  width: 80%;
-  max-width: 419px;
-  margin: 40px 0;
+  display: block;
+  width: 260px;
+  height: auto;
+  margin-bottom: 2em;
 }
-[data-theme='dark'] .hero-titles .logo {
+[data-theme='dark'] .logo {
   content: url('/img/logo_pure_dark@2x.png');
-}
-.hero-site {
-  font-size: 400%;
-  font-weight: 200;
-  margin: 0;
-  color: #1f8dd6;
+  mix-blend-mode: normal;
 }
 .hero-tagline {
-  font-size: 150%;
-  font-weight: 200;
-  line-height: 1.5;
-  margin: 0 0 1em;
-  color: var(--text);
+  max-width: 14em;
+  margin: 0 0 0.6em;
+  font-size: 2.125em;
+  font-weight: 650;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.hero .content,
+.marketing .content {
+  max-width: none;
+}
+.hero-cta > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625em;
+  margin: 1.75em 0 2.5em;
+  padding: 0 1em;
 }
 
 a:hover {
   text-decoration: none;
 }
 a.button-cta,
+a.button-secondary,
+a.button-soft {
+  border-radius: 10px;
+  font-weight: 600;
+}
+a.button-cta,
 a.button-secondary {
-  margin: 0.25em;
+  padding: 0.7em 1.35em;
 }
 
 a.button-cta {
-  background: #1a75b3;
+  background: var(--accent);
   color: #fff;
-  border: 1px solid #1a75b3;
+  border: 1px solid var(--accent);
 }
 
 a.button-secondary {
   background: var(--background);
-  color: var(--text);
+  color: var(--heading);
   border: 1px solid var(--border-strong);
 }
 
+a.button-soft {
+  background: var(--code-inline-background);
+  color: var(--heading);
+  padding: 0.7em 1.15em;
+}
+
+/* Each module's width matches its share of the file size. */
 .size-chart {
-  width: 100%;
-  font-size: 87.5%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 1em;
+  margin-bottom: 2.5em;
   line-height: 1.4;
-  margin-bottom: 2em;
+}
+.size-chart > div {
+  flex-basis: 0;
+  min-width: 84px;
+  border-radius: 10px;
 }
 
 a.size-chart-item {
   display: block;
   color: #fff;
-  padding: 1.45em 0;
-  text-align: center;
+  padding: 0.6em 0.75em;
   text-decoration: none;
   text-transform: capitalize;
 }
-
-.size-chart-label {
-  display: inline-block;
-  -webkit-transform: rotate(-90deg);
-  -moz-transform: rotate(-90deg);
-  -ms-transform: rotate(-90deg);
-  -o-transform: rotate(-90deg);
-}
+.size-chart-mod,
 .size-chart-size {
-  display: none;
+  display: block;
+}
+.size-chart-mod {
+  font-weight: 600;
 }
 
 .size-chart-base {
@@ -140,23 +163,16 @@ a.size-chart-item {
 .size-chart-tables {
   background: rgb(243, 123, 29);
 }
-.size-chart-tables .size-chart-label {
-  margin-left: -0.5em;
-}
 .size-chart-tables .size-chart-size {
   color: #222;
 }
 
 .marketing {
-  border-bottom: 1px solid var(--border);
-  margin-top: 1em;
-  margin-bottom: 1em;
-  padding-bottom: 2em;
+  max-width: 880px;
+  margin: 0 auto 3.5em;
 }
 .marketing-customize {
   margin-bottom: 0;
-  border-bottom: 0;
-  padding-bottom: 0;
 }
 
 .marketing .content {
@@ -164,11 +180,26 @@ a.size-chart-item {
 }
 
 .marketing-header {
-  font-weight: 400;
+  margin: 0 0 0.6em;
+  font-size: 1.25em;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
-.marketing-diagram {
-  margin: 2em auto;
+.marketing-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2rem;
+  padding: 0 1em;
+}
+.marketing-feature {
+  border-top: 1px solid var(--border);
+  padding-top: 1.25em;
+}
+
+.marketing .marketing-diagram {
+  margin-bottom: 1.5em;
 }
 
 .sample-buttons {
@@ -237,64 +268,40 @@ a.size-chart-item {
   width: 50%; /* Updated to 80% at sm breakpoint */
 }
 
-@media screen and (min-width: 30em) {
-  .size-chart-tables .size-chart-label {
-    margin-left: 0;
-  }
-}
-
 @media screen and (min-width: 35.5em) {
-  .hero {
-    margin-bottom: 3em;
-  }
-
   .sample-button .button-h {
     width: 100%;
   }
 }
 
 @media screen and (min-width: 48em) {
-  .hero-titles {
-    padding: 0 2em;
-  }
-  .hero-titles .logo {
-    width: 419px;
-    height: auto;
-  }
-  .hero-site {
-    font-size: 720%;
+  .hero-titles,
+  .hero-cta > p,
+  .size-chart,
+  .marketing-features {
+    padding-left: 2em;
+    padding-right: 2em;
   }
   .hero-tagline {
-    font-size: 220%;
+    font-size: 2.75em;
   }
+  /* Lines the buttons up with the text above, allowing for .sample-button's padding. */
+  .marketing .sample-buttons {
+    padding: 0 1.5em;
+  }
+  .marketing .marketing-header {
+    font-size: 1.5em;
+  }
+  .marketing-features .marketing-header {
+    font-size: 1.25em;
+  }
+}
 
-  a.button-cta,
-  a.button-secondary {
-    font-size: 125%;
+@media (min-width: 58em) {
+  .hero-titles {
+    padding-top: 4em;
   }
-
-  .size-chart {
-    font-size: 100%;
-  }
-  a.size-chart-item {
-    padding: 0.5em;
-    text-align: left;
-  }
-  .size-chart-label {
-    -webkit-transform: none;
-    -moz-transform: none;
-    -ms-transform: none;
-    -o-transform: none;
-  }
-  .size-chart-size {
-    display: block;
-  }
-
-  .marketing-header {
-    font-size: 150%;
-  }
-
-  .l-wrap .sample-buttons {
-    padding: 0 0.5em;
+  .hero-titles .logo {
+    display: none;
   }
 }
