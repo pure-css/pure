@@ -312,6 +312,10 @@ code {
 .code-block pre {
     padding-right: 44px !important;
 }
+.code-block pre:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: -2px; /* .code would clip it */
+}
 .code-copy {
     position: absolute;
     top: 4px;

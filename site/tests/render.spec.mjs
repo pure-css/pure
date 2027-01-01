@@ -237,3 +237,28 @@ test.describe('copy button', () => {
         expect(await clipboard(page)).toBe('npm install purecss --save');
     });
 });
+
+test('only code that scrolls sideways can be focused', async ({ page, baseURL }) => {
+    const origin = new URL(baseURL).origin;
+    await page.route((url) => url.origin !== origin, (route) => route.abort());
+    await page.goto('/start/', { waitUntil: 'networkidle' });
+
+    // The CDN snippet's hash is too long for its box at any screen size.
+    const code = page.locator('.code-block pre').first();
+    await expect(code).toHaveAttribute('tabindex', '0');
+    await expect(code).toHaveRole('group');
+    await expect(code).toHaveAccessibleName('Code example');
+
+    await code.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => code.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+
+    // Every block should match whether it scrolls, before and after a resize.
+    const mismatches = () => page.locator('.code-block pre').evaluateAll((blocks) => blocks
+        .filter((el) => (el.scrollWidth > el.clientWidth) !== el.hasAttribute('tabindex')).length);
+    await expect.poll(mismatches).toBe(0);
+    await page.setViewportSize({ width: 2000, height: 800 });
+    await expect.poll(mismatches).toBe(0);
+    await page.setViewportSize({ width: 340, height: 800 });
+    await expect.poll(mismatches).toBe(0);
+});
